@@ -23,7 +23,7 @@ Confidence inicial: 0.85 (85%). Solicitar confirmação do usuário para S1–S3
 
 ## Discovery — Notas
 - Sem integrações externas; processador puro.
-- Amostras: baseline presente (`dre-baseline.json`); otimista/pessimista pendentes.
+- Amostras: baseline, otimista e pessimista presentes (`dre-baseline.json`, `dre-otimista.json`, `dre-pessimista.json`).
 - Observabilidade: logs estruturados e contadores mínimos.
 
 ---
@@ -55,10 +55,10 @@ Confidence inicial: 0.85 (85%). Solicitar confirmação do usuário para S1–S3
 ## Quality Gates
 - Gate 0 — Discovery: OK (pendências S1–S3). Confidence 0.85.
 - Gate 1 — Requisitos: Draft completo (requirements.md). Aguardando confirmação S1–S3. Confidence alvo ≥ 0.9.
-- Gate 2 — Contexto: OK (design.md contexto).
+- Gate 2 — Contexto: OK (design.md contexto). Adicionados exemplos de payload (entrada/saída) no design.md.
 - Gate 3 — Arquitetura: OK (C4 + sequências). Confirmações S2/S3 ainda elevam risco se divergirem.
 - Gate 4 — Especificação/Tarefas: Draft tasks.md pronto.
-- Gate 5 — Go/No‑Go: Aguardando confirmação do usuário para S1–S3 e amostras otimista/pessimista.
+- Gate 5 — Go/No‑Go: Em fase de especificação (spec-only). Implementação pausada por decisão do usuário. Amostras já disponíveis para validação futura.
 
 ---
 
@@ -85,5 +85,11 @@ Outputs da Fase 3
 1) Confirmar S1 (campos mínimos de `porConta[]`) e, se necessário, listar grupos adicionais.
 2) Confirmar política de valores monetários e arredondamento (S2).
 3) Confirmar fórmulas/filtros para `totais` e definição de `margem(ns)` (S3).
-4) Fornecer amostras otimizadas: `dre-otimista.json` e `dre-pessimista.json`, com resultados esperados de totais e margens.
+4) (Atualizado) Opcional: anexar resultados esperados de totais/margens para as amostras já presentes (baseline/otimista/pessimista) para validação automatizada.
 
+---
+
+## Decisões e Ajustes Pós-prompt
+- D‑1 (Spec-only): Por orientação do usuário, esta fase permanece apenas com artefatos `.md`; quaisquer arquivos `.js` de implementação foram removidos. Implementação ficará aguardando Go/No-Go.
+- D‑2 (RNF Performance): RNF‑2 — Performance removido do escopo (workshop, sem produção). Rastreabilidade ajustada em `requirements.md`.
+- D‑3 (Design Samples): Adicionados exemplos de payload de entrada/saída ao `design.md` para facilitar alinhamento de contrato.

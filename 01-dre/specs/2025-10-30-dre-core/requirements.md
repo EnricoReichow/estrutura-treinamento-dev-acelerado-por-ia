@@ -16,7 +16,6 @@
 
 ## 3. Requisitos Não‑Funcionais
 - RNF-1 — Precisão: Cálculo monetário deve usar representação que evite erro binário (ex.: decimal/configuração equivalente). Arredondamento conforme política (ver decisions.md).
-- RNF-2 — Performance: Processar arquivo com até 5k contas em < 200ms em ambiente padrão (indicativo, revisável).
 - RNF-3 — Observabilidade: Registrar logs estruturados de validação (contagem de erros, paths afetados) e contadores de normalizações aplicadas.
 - RNF-4 — Confiabilidade: Regras determinísticas; mesma entrada → mesmo resultado.
 - RNF-5 — Compatibilidade: Aceitar variações comuns de moeda (símbolo, separadores `.`/`,`), conforme política definida.
@@ -28,6 +27,5 @@
 - DADO três amostras baseline/otimista/pessimista, QUANDO processadas, ENTÃO os totais e margens recalculados batem com os esperados do anexo de teste.
 
 ## 5. Priorização e Rastreabilidade
-- IDs: RF-1..RF-7, RNF-1..RNF-5
+- IDs: RF-1..RF-7, RNF-1, RNF-3..RNF-5 (RNF-2 removido para escopo de workshop)
 - Mapa → `tasks.md` (_Requirements: IDs_)
-

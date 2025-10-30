@@ -1,4 +1,4 @@
-[ ] 1. Definir e versionar o schema do dre-core
+[x] 1. Definir e versionar o schema do dre-core
 - Complexidade: medium
 - Risco: medium
 - Passo 1: Modelar campos obrigatórios (periodo, totais, porConta[])
@@ -8,6 +8,7 @@
   - Schema validado em exemplos sintéticos e baseline
   - Paths de erro seguem padrão <root>.<field>[i].<subfield>
 - _Requirements: RF-1, RNF-1_
+- Entregáveis: `01-dre/dre-core/src/schema/v1/dre-core.schema.json`, `01-dre/dre-core/src/validator.js`, testes em `01-dre/dre-core/tests/schema.spec.js`
 
 [ ] 2. Implementar validação de esquema e coleta de erros
 - Complexidade: medium
@@ -72,4 +73,3 @@
 - Passo 1: Contadores de erros e normalizações
 - Passo 2: Logs de paths inválidos
 - _Requirements: RNF-3_
-

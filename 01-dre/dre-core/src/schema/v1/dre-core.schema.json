@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/dre-core/schema/v1",
+  "title": "dre-core schema",
+  "description": "Schema v1 for dre.json payloads consumed by dre-core.",
+  "x-version": 1,
+  "x-errorPathFormat": "root.<field>[i].<subfield>",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "periodo", "moeda", "totais", "porConta"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version identifier. Current supported version is 1."
+    },
+    "periodo": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}$",
+      "description": "Competência no formato YYYY-MM."
+    },
+    "moeda": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "Código ISO 4217 da moeda."
+    },
+    "totais": {
+      "type": "object",
+      "description": "Totais originais do simulador. Serão recalculados.",
+      "properties": {
+        "receitaBruta": { "type": "number" },
+        "deducoes": { "type": "number" },
+        "receitaLiquida": { "type": "number" },
+        "custoProdutosServicos": { "type": "number" },
+        "lucroBruto": { "type": "number" },
+        "despesasOperacionais": { "type": "number" },
+        "resultadoOperacional": { "type": "number" },
+        "outrasReceitasDespesas": { "type": "number" },
+        "resultadoAntesIR": { "type": "number" },
+        "impostoRenda": { "type": "number" },
+        "resultadoLiquido": { "type": "number" }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "porConta": {
+      "type": "array",
+      "description": "Detalhe por conta contábil.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/account" }
+    }
+  },
+  "$defs": {
+    "account": {
+      "type": "object",
+      "required": ["id", "nome", "grupo", "valor"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grupo": {
+          "type": "string",
+          "enum": ["receita", "deducao", "custo", "despesa", "imposto", "outras"]
+        },
+        "valor": {
+          "type": ["string", "number"],
+          "description": "Valor monetário, aceitando formatos BR/US."
+        }
+      }
+    }
+  }
+}
