@@ -15,7 +15,13 @@ Regras principais:
 Schema & Validação
 - Schema v1 versionado em `src/schema/v1/dre-core.schema.json` (exposto via `src/schema/index.js`).
 - Validador estrutural inicial em `src/validator.js`, com testes em `tests/schema.spec.js`.
+- Função `validatePayload` retorna `{ ok: true, value }` para payloads válidos ou `{ ok: false, error }` com `statusCode 400` e `details[]` seguindo `_Requirements: RF-5`.
 - Formato de path de erro: `root.<field>[i].<subfield>`, garantindo rastreabilidade para `_Requirements: RF-1, RNF-1`.
+
+Normalização Monetária
+- Utilitários em `src/normalizer.js` (`normalizeMonetaryValue`, `normalizePorConta`) convertem valores BR/US/numerics para número com arredondamento half-up (2 casas).
+- `normalizePorConta` retorna nova coleção e meta `{ localeBR, localeUS, numeric }`, atendendo `_Requirements: RF-2, RNF-1, RNF-5`.
+- Testes de cobertura em `tests/normalizer.spec.js`.
 
 Rastreabilidade
 - Ver: `01-dre/specs/2025-10-30-dre-core/requirements.md`

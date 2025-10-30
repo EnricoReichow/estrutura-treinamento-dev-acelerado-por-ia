@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const baselineSample = require('../../dre-baseline.json');
-const { validateDreCore } = require('../src/validator');
+const { validateDreCore, validatePayload } = require('../src/validator');
 const schema = require('../src/schema');
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -66,5 +66,42 @@ test('valor must be string or number and reports type mismatch path', () => {
     error: 'type',
     expected: 'string|number',
     got: 'object',
+  });
+});
+
+test('validatePayload returns ok true when sample is valid', () => {
+  const outcome = validatePayload(clone(baselineSample));
+
+  assert.equal(outcome.ok, true);
+  assert.deepEqual(outcome.value, baselineSample);
+});
+
+test('validatePayload aggregates violations into 400 response structure', () => {
+  const sample = clone(baselineSample);
+  delete sample.periodo;
+  sample.porConta[0].grupo = 'foo';
+
+  const outcome = validatePayload(sample);
+
+  assert.equal(outcome.ok, false);
+  assert.equal(outcome.error.statusCode, 400);
+  assert.deepEqual(outcome.error.body, {
+    code: 'VALIDATION_ERROR',
+    message: 'Invalid dre.json',
+    details: [
+      {
+        path: 'root.periodo',
+        error: 'required',
+        expected: 'string',
+        got: undefined,
+      },
+      {
+        path: 'root.porConta[0].grupo',
+        error: 'enum',
+        expected: 'receita|deducao|custo|despesa|imposto|outras',
+        got: 'foo',
+      },
+    ],
+    hint: 'Corrija os campos indicados e reenvie',
   });
 });

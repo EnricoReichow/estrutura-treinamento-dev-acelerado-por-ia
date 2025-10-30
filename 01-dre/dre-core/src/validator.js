@@ -8,6 +8,10 @@ const TOTAL_NUMBER_PROPERTIES = Object.keys(schema.schema.properties.totais.prop
 const periodoPattern = new RegExp(schema.schema.properties.periodo.pattern);
 const moedaPattern = new RegExp(schema.schema.properties.moeda.pattern);
 
+const VALIDATION_ERROR_CODE = 'VALIDATION_ERROR';
+const VALIDATION_ERROR_MESSAGE = 'Invalid dre.json';
+const VALIDATION_ERROR_HINT = 'Corrija os campos indicados e reenvie';
+
 const formatPath = (...segments) => {
   return segments.reduce((acc, segment) => {
     if (typeof segment === 'number') {
@@ -218,7 +222,34 @@ function validateDreCore(payload) {
   return { valid: errors.length === 0, errors };
 }
 
+const buildValidationError = (errors) => ({
+  statusCode: 400,
+  body: {
+    code: VALIDATION_ERROR_CODE,
+    message: VALIDATION_ERROR_MESSAGE,
+    details: errors.map((detail) => ({ ...detail })),
+    hint: VALIDATION_ERROR_HINT,
+  },
+});
+
+function validatePayload(payload) {
+  const result = validateDreCore(payload);
+
+  if (result.valid) {
+    return {
+      ok: true,
+      value: payload,
+    };
+  }
+
+  return {
+    ok: false,
+    error: buildValidationError(result.errors),
+  };
+}
+
 module.exports = {
   validateDreCore,
+  validatePayload,
   formatPath,
 };

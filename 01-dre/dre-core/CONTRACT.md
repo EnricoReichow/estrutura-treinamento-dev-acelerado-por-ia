@@ -14,6 +14,7 @@ Campos obrigatórios:
 - `valor` aceita formatos BR/US: `"R$ 1.234,56"`, `"1.234,56"`, `"1,234.56"`, `"1234.56"`, `"-500"`.
 - Conversão para número decimal com 2 casas; arredondamento half‑up.
 - Registrar contadores: `{ localeBR, localeUS, numeric }`.
+- Funções de suporte: `normalizeMonetaryValue` (unitário) e `normalizePorConta` (coleção) em `src/normalizer.js`, retornando meta de normalização acumulada.
 
 ## Schema
 - Versão atual: `v1` (`01-dre/dre-core/src/schema/v1/dre-core.schema.json`)
@@ -78,6 +79,7 @@ Regras de sinais nos totais: `deducoes`, `custoProdutosServicos`, `despesasOpera
   "hint": "Corrija os campos indicados e reenvie"
 }
 ```
+- Função de suporte: `validatePayload(payload)` devolve `{ ok: false, error }` quando houver violações, onde `error.statusCode = 400` e `error.body` segue o contrato acima.
 
 ## Rastreabilidade
 - Requirements: `01-dre/specs/2025-10-30-dre-core/requirements.md`

@@ -10,7 +10,7 @@
 - _Requirements: RF-1, RNF-1_
 - Entregáveis: `01-dre/dre-core/src/schema/v1/dre-core.schema.json`, `01-dre/dre-core/src/validator.js`, testes em `01-dre/dre-core/tests/schema.spec.js`
 
-[ ] 2. Implementar validação de esquema e coleta de erros
+[x] 2. Implementar validação de esquema e coleta de erros
 - Complexidade: medium
 - Risco: medium
 - Passo 1: Validar presença e tipo de campos
@@ -19,8 +19,9 @@
 - Critérios de Aceite:
   - Input inválido retorna 400 com details[] completos
 - _Requirements: RF-1, RF-5_
+- Entregáveis: `validatePayload` em `01-dre/dre-core/src/validator.js`, cobertura de 400 em `01-dre/dre-core/tests/schema.spec.js`
 
-[ ] 3. Implementar normalização monetária
+[x] 3. Implementar normalização monetária
 - Complexidade: medium
 - Risco: medium
 - Passo 1: Detectar formato BR/US (símbolo, separadores)
@@ -29,6 +30,7 @@
 - Critérios de Aceite:
   - "R$ 1.234,56" → 1234.56; "1,234.56" → 1234.56; "-500" → -500.00
 - _Requirements: RF-2, RNF-1, RNF-5_
+- Entregáveis: `01-dre/dre-core/src/normalizer.js`, testes `01-dre/dre-core/tests/normalizer.spec.js`, meta de normalização `{ localeBR, localeUS, numeric }`
 
 [ ] 4. Recalcular totais
 - Complexidade: medium
