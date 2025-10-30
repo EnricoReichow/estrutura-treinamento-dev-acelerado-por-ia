@@ -23,6 +23,22 @@ Normalização Monetária
 - `normalizePorConta` retorna nova coleção e meta `{ localeBR, localeUS, numeric }`, atendendo `_Requirements: RF-2, RNF-1, RNF-5`.
 - Testes de cobertura em `tests/normalizer.spec.js`.
 
+Recalculo de Totais
+- `src/calculator.js` disponibiliza `recalculateTotals`, recomputando campos principais (`receitaBruta`, `receitaLiquida`, `lucroBruto`, `resultadoLiquido`, etc.) a partir de `porConta` normalizado.
+- Soma por `grupo` respeita sinais (ex.: deduções, custos, despesas e impostos retornam positivos) e preserva chaves extras vindas da entrada.
+- `tests/totals.spec.js` garante consistência com a amostra baseline e meta `groupSums`.
+
+Margens
+- `src/margins.js` calcula `margemBruta` e `margemLiquida` com política `half-up-2dp`, expondo disponibilidade e numeradores/denominadores usados.
+- `tests/margins.spec.js` cobre caso baseline, arredondamento e denominador zero.
+
+Assembler (Retorno dre_core.json)
+- `src/assembler.js` compõe a resposta final (`periodo`, `moeda`, `totais`, `porConta`, `margem`, `meta`) integrando validação, normalização, recalculo e margens.
+- `tests/assembler.spec.js` garante o formato padronizado, meta (`schemaVersion`, `processedAt`, `rounding`, `normalization`, `totals`, `margins`) e tratamento de payloads inválidos.
+
+Samples
+- `tests/samples.spec.js` executa `buildDreCore` sobre `dre-baseline.json`, `dre-otimista.json` e `dre-pessimista.json`, validando totais/margens esperados e metas (`processedAt`, `rounding`).
+
 Rastreabilidade
 - Ver: `01-dre/specs/2025-10-30-dre-core/requirements.md`
 - Ver: `01-dre/specs/2025-10-30-dre-core/design.md`

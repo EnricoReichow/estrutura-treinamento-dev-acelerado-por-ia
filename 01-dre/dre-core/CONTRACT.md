@@ -33,12 +33,14 @@ Agregação por `grupo` em `porConta[]` e fórmulas:
 - `resultadoAntesIR = resultadoOperacional + outrasReceitasDespesas`
 - `impostoRenda = abs(sum(imposto))`
 - `resultadoLiquido = resultadoAntesIR - impostoRenda`
+- Suporte em `src/calculator.js` (`recalculateTotals`) gera `meta.groupSums` e preserva chaves extras originais de `totais`.
 
 Regras de sinais nos totais: `deducoes`, `custoProdutosServicos`, `despesasOperacionais`, `impostoRenda` são positivos; `outrasReceitasDespesas` preserva o sinal.
 
 ## Margens
 - `margemBruta = (lucroBruto / receitaLiquida) * 100` (2 casas)
 - `margemLiquida = (resultadoLiquido / receitaLiquida) * 100` (2 casas)
+- Suporte em `src/margins.js` (`calculateMargins`) com política `half-up-2dp`, retornando disponibilidade e rastreabilidade dos numeradores/denominadores usados.
 
 ## Saída: dre_core.json
 ```
@@ -65,10 +67,17 @@ Regras de sinais nos totais: `deducoes`, `custoProdutosServicos`, `despesasOpera
     "schemaVersion": number,
     "processedAt": string,
     "rounding": "half-up-2dp",
-    "normalization": { "localeBR": number, "localeUS": number, "numeric": number }
+    "normalization": { "localeBR": number, "localeUS": number, "numeric": number },
+    "totals": { "groupSums": object, "recomputedKeys": string[] },
+    "margins": {
+      "availability": { "margemBruta": boolean, "margemLiquida": boolean },
+      "numerators": { "margemBruta": number, "margemLiquida": number },
+      "denominators": { "receitaLiquida": number }
+    }
   }
 }
 ```
+- Implementação orquestrada por `src/assembler.js` (`buildDreCore`), que reutiliza validação, normalização, recalculo e margens para gerar a resposta padronizada.
 
 ## Erros (400)
 ```

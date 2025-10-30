@@ -32,7 +32,7 @@
 - _Requirements: RF-2, RNF-1, RNF-5_
 - Entregáveis: `01-dre/dre-core/src/normalizer.js`, testes `01-dre/dre-core/tests/normalizer.spec.js`, meta de normalização `{ localeBR, localeUS, numeric }`
 
-[ ] 4. Recalcular totais
+[x] 4. Recalcular totais
 - Complexidade: medium
 - Risco: medium
 - Passo 1: Definir fórmulas (decisions.md)
@@ -41,8 +41,9 @@
 - Critérios de Aceite:
   - Totais calculados batem com os esperados nos samples
 - _Requirements: RF-3, RNF-1_
+- Entregáveis: `01-dre/dre-core/src/calculator.js`, testes `01-dre/dre-core/tests/totals.spec.js`, meta com `groupSums` e `recomputedKeys`
 
-[ ] 5. Calcular margens
+[x] 5. Calcular margens
 - Complexidade: low
 - Risco: low
 - Passo 1: Definir fórmula principal (decisions.md)
@@ -50,8 +51,9 @@
 - Critérios de Aceite:
   - Margem = lucroLiquido/receitaLiquida (ou definida) consistente
 - _Requirements: RF-4, RNF-1_
+- Entregáveis: `01-dre/dre-core/src/margins.js`, testes `01-dre/dre-core/tests/margins.spec.js`, meta com disponibilidade e política de arredondamento
 
-[ ] 6. Montar retorno padronizado (dre_core.json)
+[x] 6. Montar retorno padronizado (dre_core.json)
 - Complexidade: low
 - Risco: low
 - Passo 1: Incluir periodo, totais, porConta normalizados, margens
@@ -59,8 +61,9 @@
 - Critérios de Aceite:
   - Estrutura padronizada conforme design
 - _Requirements: RF-6_
+- Entregáveis: `01-dre/dre-core/src/assembler.js`, testes `01-dre/dre-core/tests/assembler.spec.js`, meta (`schemaVersion`, `processedAt`, `rounding`, `normalization`, `totals`, `margins`)
 
-[ ] 7. Testes com amostras baseline/otimista/pessimista
+[x] 7. Testes com amostras baseline/otimista/pessimista
 - Complexidade: medium
 - Risco: low
 - Passo 1: Definir resultados esperados de totais/margens
@@ -68,6 +71,7 @@
 - Critérios de Aceite:
   - Três amostras processadas sem divergências
 - _Requirements: RF-7_
+- Entregáveis: `01-dre/dre-core/tests/samples.spec.js`, expectativas de totais/margens hardcoded, clock controlado
 
 [ ] 8. Observabilidade mínima
 - Complexidade: low
